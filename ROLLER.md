@@ -13,8 +13,8 @@ Grubumuz 3 kişidir. Proje belgesine (Bölüm 6) göre R4'ün (Arayüz, MLOps ve
 | Üye | PR'lar |
 |---|---|
 | Berk Kurt | 1) Test kümesi taslağı, etiketleme kuralları, `veri/KAYNAK.md` · 2) Test kümesini 30+ ilana tamamlama ve regex temel çıkarıcı · 3) `degerlendir.py`, `make degerlendir`, `rapor/metrikler.md` · 4) `rapor/hata_analizi.md` · 5) `rapor/model_karti.md` ve `rapor/kvkk.md` |
-| İsmail Eren Abalı | 1) Temiz klon testi ve bulunan sorunların düzeltilmesi · 2) Telefondan erişim: README bölümü, güvenlik duvarı ayarı, IP'nin göründüğü kanıt · 3) Bellek sınırıyla 8 GB'lık makine denemesi ve isteğe bağlı GPU yapılandırması · 4) `make olcum` ile son ölçümler, CI'ın genişletilmesi |
-| Berkay Kaya | 1) `degerlendirme/guvenlik_vakalari.jsonl` (en az 5 vaka) ve sistem istemindeki ilgili kurallar · 2) İkinci yapılandırma: az örnekli istem veya başka bir model · 3) Arayüzün 360–430 piksel genişlikte denenmesi ve iyileştirilmesi |
+| İsmail Eren Abalı | 1) `SORUN_GIDERME.md`: kurulum ve çalıştırma sorunları ve çözümleri · 2) Temiz klon testi ve bulunan sorunların düzeltilmesi · 3) Telefondan erişim: README bölümü, güvenlik duvarı ayarı, IP'nin göründüğü kanıt · 4) Bellek sınırıyla 8 GB'lık makine denemesi ve isteğe bağlı GPU yapılandırması · 5) `make olcum` ile son ölçümler, CI'ın genişletilmesi |
+| Berkay Kaya | 1) `degerlendirme/guvenlik_vakalari.md`: 6 güvenlik vakası, beklenen ve gerçek davranış · 2) Vakalarda görülen sorunlar için sistem isteminde düzeltme ve vakaların yeniden çalıştırılması · 3) İkinci yapılandırma: az örnekli istem veya başka bir model · 4) Arayüzün 360–430 piksel genişlikte denenmesi ve iyileştirilmesi |
 
 ## Çalışma düzeni
 

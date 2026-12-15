@@ -22,6 +22,10 @@ Proje belgesi (Bölüm 10) kod ve metin yazarken yapay zekâ araçlarının kull
 | `degerlendirme/ETIKETLEME.md`, `veri/KAYNAK.md`, `README.md`, `ROLLER.md`, bu dosya | Taslakları yazdı | Grupça okunup gerektiğinde düzeltilecek |
 | `rapor/mimari.svg`, `rapor/mimari.png` | Mimari şemayı çizdi | Görüntü açılıp compose dosyasıyla karşılaştırıldı |
 | `rapor/ekran/` | Arayüzün ekran görüntüsünü Chrome ile otomatik aldı; `docker compose ps` ve `/saglik` komutlarının çıktısını görüntüye dönüştürdü (ham çıktı aynı klasörde `.txt` olarak duruyor) | Görüntüler açılıp kontrol edildi |
+| `SORUN_GIDERME.md` (R3) | Metni yazdı; komutları ve hata mesajlarını `Makefile`, `docker-compose.yml` ve API kodundan aldı | Hata mesajları koddaki metinlerle karşılaştırıldı; "Docker Desktop açık değil" hatası bu bilgisayarda görüldü |
+| `degerlendirme/guvenlik_vakalari.md` (R2) | 6 vakayı yazdı, çalışan sisteme gönderdi ve gerçek yanıtları tabloya olduğu gibi yazdı | Ham yanıtlar dosyanın sonunda; vakalar çalışan sistemde yeniden denenebilir |
 | İR-1 raporu (`IR1_GrupNN.pdf`, depoda değil) | Taslağı yazdı | Berk okuyup yükleyecek |
+
+`SORUN_GIDERME.md` ve `degerlendirme/guvenlik_vakalari.md` dosyalarını ilgili üyeler kendi PR'larıyla ekler; yapay zekâ kullanımı o PR'ların açıklamasında da yazılır.
 
 Bundan sonraki her PR'da yapay zekâ kullanıldıysa PR açıklamasına ve bu tabloya eklenir.
