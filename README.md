@@ -104,7 +104,11 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 - **Metrikler:** JSON geçerlilik oranı (şemaya uyan cevapların yüzdesi) ve alan bazında doğruluk (9 alanda beklenen değerle birebir eşleşme). Ayrıca ikinci denemeye kalan isteklerin oranı raporlanır.
 - **Yapılandırmalar (plan):** temel karşılaştırma olarak regex/kural tabanlı çıkarıcı; A: `llama3.2:3b` + sıfır örnekli istem + JSON şeması; B: az örnekli istem veya başka bir açık model; C (isteğe bağlı): şemasız, yalnız istemle JSON. Hepsinde sıcaklık 0, seed 42.
 
-İlk gözlem: aynı istem JSON şeması verilmeden gönderildiğinde model `"sehir_ilce"` gibi şemada olmayan alan adları uyduruyor. Şema verildiğinde alan adları her zaman doğru.
+**İlk gözlemler** (15 Aralık, elle yapılan denemeler; ölçülmüş sonuçlar İR-2'de `rapor/metrikler.md` dosyasında olacak):
+
+- JSON şeması verilmeden gönderildiğinde model `"sehir_ilce"` gibi şemada olmayan alan adları uyduruyor. Şema verildiğinde alan adları her zaman doğru.
+- Eksik ilanlarda model, sistem istemindeki örnek değerleri kopyalayabiliyor. Yalnız "4 katlı binanın 3. katı, asansör yok. Doğalgaz kombili. Eşyalı değil, boş teslim." gönderildiğinde `sehir: "Kadıköy"`, `oda_sayisi: "3+1"`, `kira_tl: 15000`, `isitma: "yerden"` döndü. Bu değerlerin hiçbiri metinde yok; dördü de istemdeki örneklerden geliyor. İstemdeki örnekler İR-2'de gözden geçirilecek (R2).
+- Arayüzdeki 2. örnek ilanda "Merkezi sistem ısınma" için `isitma: "kombi"` döndü; doğrusu `"merkezi"`.
 
 ## Kaynak ölçümü
 
