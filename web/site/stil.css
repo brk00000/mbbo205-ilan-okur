@@ -1,0 +1,94 @@
+:root {
+  --zemin: #f4f5f7;
+  --kart: #ffffff;
+  --yazi: #1d2330;
+  --soluk: #5d6577;
+  --vurgu: #1f5fbf;
+  --cizgi: #dfe2e8;
+  --hata: #b3261e;
+  --uyari: #8a5a00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--yazi);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+h1 { margin: 8px 0 4px; font-size: 1.6rem; }
+h2 { margin: 0 0 8px; font-size: 1.15rem; }
+header p { margin: 0 0 16px; color: var(--soluk); }
+
+.kart {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.gizli { display: none; }
+
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+
+.satir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.kucuk { font-size: 0.875rem; color: var(--soluk); }
+
+button { font: inherit; cursor: pointer; }
+.ornekler button {
+  min-width: 36px;
+  min-height: 32px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: #fff;
+}
+button.ana {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--vurgu);
+  color: #fff;
+  font-weight: 600;
+}
+button.ana:disabled { opacity: 0.6; cursor: wait; }
+
+.yukleniyor { color: var(--vurgu); }
+.hata { color: var(--hata); border-color: var(--hata); }
+.uyari { color: var(--uyari); border-color: var(--uyari); }
+
+table { width: 100%; border-collapse: collapse; }
+td { padding: 8px 4px; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+td:first-child { width: 40%; color: var(--soluk); }
+td.bos { color: var(--soluk); }
+
+details { margin-top: 8px; }
+pre {
+  overflow-x: auto;
+  background: var(--zemin);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+footer { text-align: center; margin: 8px 0 24px; }

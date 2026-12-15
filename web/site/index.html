@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İlanOkur · Kiralık ilan bilgilerini çıkar</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>İlanOkur</h1>
+      <p>Kiralık konut ilanını yapıştırın. Bu bilgisayarda çalışan yapay zekâ modeli şehir, oda sayısı, kira gibi bilgileri çıkarsın.</p>
+    </header>
+
+    <section class="kart">
+      <label for="metin">İlan metni</label>
+      <textarea id="metin" rows="7" maxlength="2000"
+        placeholder="Ör. Kadıköy Moda'da 3+1 daire, 105 m², kira 32.000 TL, aidat 1.250 TL…"></textarea>
+      <div class="satir">
+        <span id="sayac" class="kucuk">0 / 2000</span>
+        <span class="ornekler kucuk">Örnek ilan:
+          <button type="button" data-ornek="0">1</button>
+          <button type="button" data-ornek="1">2</button>
+          <button type="button" data-ornek="2">3</button>
+        </span>
+      </div>
+      <button id="gonder" class="ana" type="button">Bilgileri çıkar</button>
+    </section>
+
+    <section id="durum" class="kart gizli" role="status" aria-live="polite"></section>
+
+    <section id="sonuc" class="kart gizli">
+      <h2>Sonuç</h2>
+      <table><tbody id="tablo"></tbody></table>
+      <p id="bilgi" class="kucuk"></p>
+      <details>
+        <summary>Ham JSON</summary>
+        <pre id="ham"></pre>
+      </details>
+    </section>
+
+    <footer class="kucuk">Model bu bilgisayarda çalışır; gönderdiğiniz metin hiçbir yere kaydedilmez.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
