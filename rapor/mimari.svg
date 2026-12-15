@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b4252"/>
+    </marker>
+  </defs>
+  <rect width="960" height="390" fill="#ffffff"/>
+
+  <!-- İstemciler -->
+  <g font-size="14" fill="#1d2330">
+    <rect x="16" y="78" width="180" height="56" rx="6" fill="#fff7f0" stroke="#c0571b" stroke-width="1.5"/>
+    <text x="106" y="101" text-anchor="middle" font-weight="600">PC tarayıcısı</text>
+    <text x="106" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="13">localhost:8080</text>
+
+    <rect x="16" y="160" width="180" height="70" rx="6" fill="#fff7f0" stroke="#c0571b" stroke-width="1.5"/>
+    <text x="106" y="183" text-anchor="middle" font-weight="600">Telefon tarayıcısı</text>
+    <text x="106" y="203" text-anchor="middle" font-family="Consolas, monospace" font-size="13">192.168.x.y:8080</text>
+    <text x="106" y="221" text-anchor="middle" font-size="12" fill="#5d6577">aynı Wi-Fi ağı</text>
+  </g>
+
+  <!-- Compose sınırı -->
+  <rect x="226" y="22" width="718" height="352" rx="10" fill="none" stroke="#7a8194" stroke-dasharray="6 5"/>
+  <text x="934" y="42" text-anchor="end" font-size="13" fill="#5d6577">docker compose (PC) · proje: ilan-okur</text>
+
+  <!-- Servisler -->
+  <g font-size="14" fill="#1d2330">
+    <rect x="250" y="96" width="176" height="86" rx="6" fill="#f4f7fc" stroke="#1f5fbf" stroke-width="1.5"/>
+    <text x="338" y="120" text-anchor="middle" font-weight="600">web</text>
+    <text x="338" y="140" text-anchor="middle" font-size="13">nginx 1.30.9 + arayüz</text>
+    <text x="338" y="160" text-anchor="middle" font-size="12" fill="#5d6577">dışarıya açık tek port</text>
+    <text x="338" y="175" text-anchor="middle" font-size="12" fill="#5d6577">8080 → 80</text>
+
+    <rect x="486" y="96" width="196" height="86" rx="6" fill="#f4f7fc" stroke="#1f5fbf" stroke-width="1.5"/>
+    <text x="584" y="120" text-anchor="middle" font-weight="600">api</text>
+    <text x="584" y="140" text-anchor="middle" font-size="13">FastAPI (Python 3.13)</text>
+    <text x="584" y="160" text-anchor="middle" font-family="Consolas, monospace" font-size="12">GET /saglik</text>
+    <text x="584" y="175" text-anchor="middle" font-family="Consolas, monospace" font-size="12">POST /cikar</text>
+
+    <rect x="744" y="96" width="180" height="86" rx="6" fill="#f4f7fc" stroke="#1f5fbf" stroke-width="1.5"/>
+    <text x="834" y="120" text-anchor="middle" font-weight="600">ollama 0.40.22</text>
+    <text x="834" y="140" text-anchor="middle" font-family="Consolas, monospace" font-size="13">llama3.2:3b</text>
+    <text x="834" y="160" text-anchor="middle" font-size="12" fill="#5d6577">11434 dışarıya kapalı</text>
+    <text x="834" y="175" text-anchor="middle" font-size="12" fill="#5d6577">(port yayımlanmaz)</text>
+  </g>
+
+  <!-- Oklar -->
+  <g stroke="#3b4252" stroke-width="1.5" fill="none" marker-end="url(#ok)">
+    <path d="M196,106 L248,126"/>
+    <path d="M196,195 L248,158"/>
+    <path d="M426,139 L484,139"/>
+    <path d="M682,139 L742,139"/>
+    <path d="M834,182 L834,236"/>
+    <path d="M584,182 L584,212"/>
+  </g>
+  <g font-size="12" fill="#3b4252">
+    <text x="455" y="131" text-anchor="middle" font-family="Consolas, monospace">/api</text>
+    <text x="712" y="131" text-anchor="middle">iç ağ</text>
+  </g>
+
+  <!-- Hacim -->
+  <rect x="744" y="238" width="180" height="62" rx="6" fill="#ffffff" stroke="#3b4252"/>
+  <text x="834" y="262" text-anchor="middle" font-size="13" fill="#1d2330">model ağırlıkları (2,0 GB)</text>
+  <text x="834" y="282" text-anchor="middle" font-size="12" fill="#5d6577">adlandırılmış hacim</text>
+  <text x="834" y="296" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#5d6577">ollama_modeller</text>
+
+  <!-- Boru hattı -->
+  <rect x="440" y="214" width="288" height="146" rx="6" fill="#ffffff" stroke="#3b4252"/>
+  <g font-size="12.5" fill="#1d2330">
+    <text x="452" y="236" font-weight="600">LLM boru hattı (api/app/llm.py)</text>
+    <text x="452" y="258">1. Sistem istemi + ilan metni + JSON şeması</text>
+    <text x="452" y="278">2. Ollama: sıcaklık 0, seed 42, num_ctx 4096</text>
+    <text x="452" y="298">3. Pydantic ile şema doğrulaması</text>
+    <text x="452" y="318">4. Geçersizse hatayı bildirip 1 kez daha dene</text>
+    <text x="452" y="338">5. Yine geçersizse anlaşılır hata mesajı</text>
+  </g>
+
+  <!-- Güvenlik notları -->
+  <g font-size="12" fill="#5d6577">
+    <text x="250" y="232">• Girdi sınırı: 2000 karakter (API)</text>
+    <text x="250" y="252">• İstek gövdesi sınırı: 32 KB (nginx)</text>
+    <text x="250" y="272">• Metin saklanmaz, günlüğe</text>
+    <text x="262" y="288">yazılmaz (KVKK)</text>
+    <text x="250" y="308">• Bulut LLM çağrısı yok;</text>
+    <text x="262" y="324">model indikten sonra</text>
+    <text x="262" y="340">internetsiz çalışır</text>
+  </g>
+</svg>
