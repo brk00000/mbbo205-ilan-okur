@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Gizli ayarlar: .env Git'e eklenmez (örneği .env.example)
+.env
+
+# Model ağırlıkları ve büyük dosyalar Git'e eklenmez (G2); model Docker hacminde durur
+*.gguf
+*.safetensors
+*.bin
+models/
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini

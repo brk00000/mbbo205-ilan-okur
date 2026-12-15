@@ -1,0 +1,6 @@
+# Satır sonları her bilgisayarda LF olsun (Windows'ta da); Linux konteynerleri CRLF ile bozulabilir.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
