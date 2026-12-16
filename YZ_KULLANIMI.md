@@ -28,4 +28,16 @@ Proje belgesi (Bölüm 10) kod ve metin yazarken yapay zekâ araçlarının kull
 
 `SORUN_GIDERME.md` ve `degerlendirme/guvenlik_vakalari.md` dosyalarını ilgili üyeler kendi PR'larıyla ekler; yapay zekâ kullanımı o PR'ların açıklamasında da yazılır.
 
+## Dosya dosya kullanım (İR-2 dönemi)
+
+| Dosya | Claude ne yaptı? | Nasıl denetlendi? |
+|---|---|---|
+| `degerlendirme/test_kumesi.jsonl` (t21–t35 ve `grup` alanı, R1) | 15 yeni sentetik ilanı ve beklenen cevaplarını yazdı; 35 örneğin hepsine yazım biçimi grubunu ekledi (16 Aralık) | Şemaya ve grup etiketine uygunluk testle denetleniyor; içeriğin insan kontrolü README'de belirtilir (G6) |
+| `degerlendirme/ETIKETLEME.md` (R1) | Yeni örneklerin gerektirdiği açıklamaları ("aidatsız" → 0, villada "iki katlı" → null gibi) ve `grup` alanını ekledi | Kurallar test kümesiyle karşılaştırıldı; grupça okunacak |
+| `degerlendirme/regex_temel.py`, `degerlendirme/degerlendir.py`, `Makefile` (`degerlendir` hedefi), `tests/` (R1) | Regex temel çıkarıcıyı, değerlendirme betiğini ve 31 yeni testi yazdı | `make test`: 46 test geçti; `make degerlendir` çalıştırıldı |
+| `rapor/metrikler.md`, `degerlendirme/sonuclar/` (R1) | Elle yazılmadı: `make degerlendir` çıktısıdır | Tahminler çalışan sistemden alındı; tablo betikle üretildi |
+| `README.md`, `veri/KAYNAK.md`, `ROLLER.md`, bu dosya | Değerlendirme bölümlerini güncelledi | Grupça okunacak |
+
+Not: Regex temel çıkarıcıyı, test kümesini yazan Claude örnekleri görerek yazdı. Bu yüzden temelin bu kümedeki sonucu iyimserdir (bkz. `rapor/metrikler.md`, "Okurken dikkat").
+
 Bundan sonraki her PR'da yapay zekâ kullanıldıysa PR açıklamasına ve bu tabloya eklenir.

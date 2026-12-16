@@ -13,7 +13,7 @@ Grubumuz 4 kişidir. Üç kişiyle başladığımız için proje belgesine (Böl
 
 | Üye | PR'lar |
 |---|---|
-| Berk Kurt | 1) Test kümesi taslağı, etiketleme kuralları, `veri/KAYNAK.md` · 2) Test kümesini 30+ ilana tamamlama ve regex temel çıkarıcı · 3) `degerlendir.py`, `make degerlendir`, `rapor/metrikler.md` · 4) `rapor/hata_analizi.md` |
+| Berk Kurt | 1) Test kümesi taslağı, etiketleme kuralları, `veri/KAYNAK.md` · 2) Test kümesini 35 ilana tamamlama, regex temel çıkarıcı, `degerlendir.py`, `make degerlendir`, `rapor/metrikler.md` · 3) `rapor/hata_analizi.md` |
 | İsmail Eren Abalı | 1) `SORUN_GIDERME.md`: kurulum ve çalıştırma sorunları ve çözümleri · 2) Temiz klon testi ve bulunan sorunların düzeltilmesi · 3) Telefondan erişim: README bölümü, güvenlik duvarı ayarı, IP'nin göründüğü kanıt · 4) Bellek sınırıyla 8 GB'lık makine denemesi ve isteğe bağlı GPU yapılandırması · 5) `make olcum` ile son ölçümler |
 | Berkay Kaya | 1) `degerlendirme/guvenlik_vakalari.md`: 6 güvenlik vakası, beklenen ve gerçek davranış · 2) Vakalarda görülen sorunlar için sistem isteminde düzeltme ve vakaların yeniden çalıştırılması · 3) İkinci yapılandırma: az örnekli istem veya başka bir model |
 | Buğra Özcan | 1) `rapor/kvkk.md`: KVKK kontrol listesi · 2) `rapor/model_karti.md`: model kartı · 3) Arayüzün 360–430 piksel genişlikte denenmesi ve iyileştirilmesi · 4) CI'ın genişletilmesi ve yeni testler |
