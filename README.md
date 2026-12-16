@@ -115,7 +115,7 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 | Gecikme p50 | <1 ms | 14,6 sn |
 
 - **Regex bu kümede daha iyi, ama bu sonuç iyimser.** Test kümesi etiketleme kurallarından üretildi; regex kuralları da aynı kurallardan, örnekler görülerek yazıldı. Regex yalnız il yazılmayan ilanlarda ve Türkçe karaktersiz yazılmış ilçelerde yanıldı. Gerçek ilanlarda yazım çok daha çeşitlidir. Adil bir karşılaştırma için regex'i yazanın görmediği ilanlarla ayrıca ölçmek gerekir.
-- **A'nın en sık hataları:** il ile ilçeyi karıştırma (yalnız ilçe yazan ilanda ilçeyi şehir alanına yazma, ilçe ve ili ters alma, mahalleyi ilçeye ekleme); "giriş", "zemin", "bodrum" gibi kat ifadelerini ve bazı m² değerlerini boş bırakma; "merkezi" ısıtmayı "kombi" sanma; satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma. Bazı uydurmalar sistem istemindeki örnek değerle aynı ("3+1").
+- **A'nın en sık hataları:** il ile ilçeyi karıştırma (35 ilanın 10'unda şehir alanına bir ilçe adı yazıldı; il ile ilçeyi ters alma, mahalleyi ilçeye ekleme); "giriş kat", "bahçe katı" ve "bodrum kat" ifadelerini okuyamama (6 ilanın 6'sında kat boş ya da 1; "zemin kat" doğru okundu); bazı m² değerlerini boş bırakma; "merkezi" ısıtmayı "kombi" sanma; satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma. Bazı uydurmalar sistem istemindeki örnek değerle aynı ("3+1").
 - **Alt gruplar:** A'nın alan doğruluğu düzgün yazılmış ilanlarda %84,2, günlük dille yazılmış ilanlarda %72,2 (yalnız 6 örnek; kesin sonuç değil).
 
 **İlk gözlemler** (15 Aralık, elle yapılan denemeler):
