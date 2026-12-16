@@ -1,0 +1,14 @@
+$ docker compose ps --format "table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+SERVICE   IMAGE                   STATUS                        PORTS
+api       ilan-okur-api           Up About a minute (healthy)   8000/tcp
+ollama    ollama/ollama:0.40.22   Up 39 minutes (healthy)       11434/tcp
+web       ilan-okur-web           Up About a minute (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+$ curl http://localhost:8080/api/saglik
+{"durum":"ok","model":"llama3.2:3b","ollama":true,"model_hazir":true}
+
+$ docker volume ls --filter name=ollama_modeller
+DRIVER    VOLUME NAME
+local     ilan-okur_ollama_modeller
+
+# 15.12.2026 15:07 - Berk'in bilgisayari (Windows 11, Docker Desktop, Engine 29.4.3)

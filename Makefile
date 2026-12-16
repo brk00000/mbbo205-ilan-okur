@@ -2,6 +2,7 @@
 # Gerekenler: Docker (Compose v2), make ve curl. Windows'ta Git Bash içinde çalıştırın.
 # Ders deposundaki hafta15_proje/proje_sablonu/Makefile örnek alındı (codekyha/MBBO205, MIT).
 # Kullanım sırası: make kur -> make model -> make demo
+# Not: Tarif satırlarında (komutlarda) Türkçe karakter kullanmayın; Windows'taki make bunları bozar.
 
 COMPOSE   ?= docker compose
 MODEL_ADI ?= llama3.2:3b
@@ -29,7 +30,7 @@ demo: ## Sistemi başlatır, sağlık kontrolü ve örnek bir istek yapar
 	$(COMPOSE) ps
 	curl -fsS http://localhost:8080/api/saglik; echo
 	curl -fsS -X POST http://localhost:8080/api/cikar -H "Content-Type: application/json" --data-binary @veri/ornek_istek.json; echo
-	@echo "PC: http://localhost:8080   Telefon (aynı Wi-Fi): http://<bu bilgisayarın IP adresi>:8080"
+	@echo "PC: http://localhost:8080  |  Telefon (ayni Wi-Fi): http://<PC-IP-adresi>:8080"
 
 test: ## pytest testleri; model taklit edilir, Ollama gerekmez
 	$(ARACLAR) --no-deps araclar python -m pytest -q -p no:cacheprovider tests
@@ -41,7 +42,6 @@ degerlendir: ## Test kümesini çalıştırır, metrik tablosunu rapor/metrikler
 olcum: ## En az 20 istekle gecikme ve token/s ölçer, bellek kullanımını ekler -> rapor/olcum.md
 	$(COMPOSE) up -d --wait
 	$(ARACLAR) araclar python -m degerlendirme.olcum
-	@printf '\n## docker stats (ölçümden hemen sonra)\n\n```\n' >> rapor/olcum.md
 	docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" >> rapor/olcum.md
 	@printf '```\n' >> rapor/olcum.md
 	@tail -n 6 rapor/olcum.md
