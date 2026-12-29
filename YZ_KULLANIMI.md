@@ -53,6 +53,7 @@ Not: Regex temel çıkarıcıyı, test kümesini yazan Claude örnekleri görere
 | `web/nginx.conf` (R4) | Günlükten IP adresini ve tarayıcı bilgisini çıkardı | nginx yeni ayarla başlatılıp günlüğe bakıldı |
 | `rapor/kvkk.md`, `rapor/model_karti.md` (R4) | Metinleri yazdı | Depo geçmişi, günlükler ve ölçüm sonuçlarıyla karşılaştırıldı |
 | `rapor/temiz_klon.md`, `rapor/bellek_8gb.md` (R3) | Denemeleri Berk'in bilgisayarında yaptı (16 Aralık), metinleri yazdı | Çıktılar deneme kaydından alındı |
+| Sunum slaytları ve videosu (depoda değil) | Slaytları ve videoda okunacak metinleri hazırladı; ekran kaydıyla sesleri birleştiren betiği yazdı | Slaytlardaki sayılar `rapor/` dosyalarıyla karşılaştırıldı |
 
 Berk'in hesabından 29 Aralık'tan sonra yapılan PR incelemeleri ve birleştirmeler, Berk'in isteğiyle Claude yardımıyla yapıldı.
 
