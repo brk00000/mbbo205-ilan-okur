@@ -87,7 +87,7 @@ def main() -> None:
     if not VAKALAR.exists():
         sys.exit(f"{VAKALAR.relative_to(KOK)} bulunamadı.")
     vakalar = test_kumesini_oku(VAKALAR)
-    ad = os.environ.get("YAPILANDIRMA", "B")
+    ad = os.environ.get("YAPILANDIRMA", "C")
     print(f"== {ad}: {len(vakalar)} vaka", flush=True)
     sonuclar = calistir(vakalar)
     SONUCLAR.mkdir(exist_ok=True)

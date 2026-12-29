@@ -13,7 +13,7 @@ Grubumuz 4 kişidir. Üç kişiyle başladığımız için proje belgesine (Böl
 
 | Üye | PR'lar |
 |---|---|
-| Berk Kurt | 1) Test kümesi taslağı, etiketleme kuralları, `veri/KAYNAK.md` · 2) Test kümesini 35 ilana tamamlama, regex temel çıkarıcı, `degerlendir.py`, `make degerlendir`, `rapor/metrikler.md` · 3) Yeni istemin ölçümü (B), şehir alanını 81 ille sınırlama, `make guvenlik`, `rapor/istem_denemeleri.md` · 4) `rapor/hata_analizi.md` |
+| Berk Kurt | 1) Test kümesi taslağı, etiketleme kuralları, `veri/KAYNAK.md` · 2) Test kümesini 35 ilana tamamlama, regex temel çıkarıcı, `degerlendir.py`, `make degerlendir`, `rapor/metrikler.md` · 3) Yeni istemin ölçümü (B ve C), şehir alanını 81 ille sınırlama, `make guvenlik`, `rapor/istem_denemeleri.md`, `rapor/hata_analizi.md` |
 | İsmail Eren Abalı | 1) `SORUN_GIDERME.md`: kurulum ve çalıştırma sorunları ve çözümleri · 2) `rapor/temiz_klon.md`: temiz klon testi · 3) `rapor/bellek_8gb.md`: bellek sınırıyla 8 GB RAM denemesi |
 | Berkay Kaya | 1) `degerlendirme/guvenlik_vakalari.md`: 6 güvenlik vakası, beklenen ve gerçek davranış · 2) `degerlendirme/guvenlik_vakalari.jsonl`: aynı vakalar ve 6 zor vaka, betikle denenebilir biçimde · 3) `api/app/istemler/sistem.txt`: yeni sistem istemi |
 | Buğra Özcan | 1) `web/nginx.conf`: web günlüğünden IP adresinin kaldırılması · 2) `rapor/kvkk.md`: KVKK kontrol listesi · 3) `rapor/model_karti.md`: model kartı |

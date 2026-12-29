@@ -48,9 +48,13 @@ Not: Regex temel çıkarıcıyı, test kümesini yazan Claude örnekleri görere
 | `degerlendirme/gelistirme_kumesi.jsonl` | 24 sentetik geliştirme ilanını ve beklenen cevaplarını yazdı | Şemaya uygunluğu ve test kümesiyle ortak metin olmadığı testle denetleniyor |
 | `api/app/iller.py`, `api/app/sema.py`, `api/app/llm.py` (il kısıtı ve il kontrolü) | Şehri 81 ille sınırladı, metinde geçmeyen ili silen kontrolü yazdı | `make test`; test kümesi ölçümü (B ve C) |
 | `degerlendirme/guvenlik_vakalari.jsonl` (R2), `degerlendirme/guvenlik.py` | 6 vakayı JSONL biçimine çevirdi, 6 zor vaka ve `make guvenlik` betiğini yazdı | Vakalar çalışan sistemde denendi: `rapor/guvenlik.md` |
+| `rapor/hata_analizi.md` (R1) | Son sistemin 32 hatasını sınıflandırdı, neden ve önerileri yazdı | Sınıflar ham cevaplarla betikle karşılaştırıldı: 32 hatanın her biri tam bir sınıfta |
+| `degerlendirme/test_kumesi.jsonl` | Kontrol sayfasını hazırladı; örnekleri değiştirmedi | Berk 35 örneğin beklenen cevabını tek tek kontrol etti (29 Aralık) |
 | `web/nginx.conf` (R4) | Günlükten IP adresini ve tarayıcı bilgisini çıkardı | nginx yeni ayarla başlatılıp günlüğe bakıldı |
 | `rapor/kvkk.md`, `rapor/model_karti.md` (R4) | Metinleri yazdı | Depo geçmişi, günlükler ve ölçüm sonuçlarıyla karşılaştırıldı |
 | `rapor/temiz_klon.md`, `rapor/bellek_8gb.md` (R3) | Denemeleri Berk'in bilgisayarında yaptı (16 Aralık), metinleri yazdı | Çıktılar deneme kaydından alındı |
+
+Berk'in hesabından 29 Aralık'tan sonra yapılan PR incelemeleri ve birleştirmeler, Berk'in isteğiyle Claude yardımıyla yapıldı.
 
 R2, R3 ve R4'ün dosyalarını ilgili üyeler kendi PR'larıyla ekler; yapay zekâ kullanımı o PR'ların açıklamasında da yazılır.
 

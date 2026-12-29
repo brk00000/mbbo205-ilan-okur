@@ -102,7 +102,7 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 ## Değerlendirme
 
 - **Test kümesi:** [degerlendirme/test_kumesi.jsonl](degerlendirme/test_kumesi.jsonl), **35 örnek**: 32 kiralık konut ilanı ve 3 ilan olmayan metin (satılık ilan, kiralık dükkân, konu dışı soru). Her örneğin bir yazım biçimi grubu var: düzgün yazım (26), günlük dil (6), ilan değil (3).
-- **Örneklerin kaynağı ve kontrolü (G6):** Örnekler ve beklenen cevapları Claude (bir LLM) yardımıyla yazıldı. Her örneği R1 (Berk Kurt) tek tek kontrol eder. **Kontrol durumu: bekliyor (35 örnek).**
+- **Örneklerin kaynağı ve kontrolü (G6):** Örnekler ve beklenen cevapları Claude (bir LLM) yardımıyla yazıldı. R1 (Berk Kurt) 35 örneğin hepsini 29 Aralık 2026'da tek tek kontrol etti; hiçbir etiket değişmedi ([kontrol notu](degerlendirme/ETIKETLEME.md#elle-kontrol-g6)).
 - **Metrikler:** JSON geçerliliği (şemaya uyan cevap), alan doğruluğu (9 alan × 35 örnek; beklenen değerle birebir eşleşme), tam doğru örnek, hata türleri (uydurma, atlama, yanlış değer, biçim hatası), ilan olmayan metni ilan sanma, ikinci denemeye kalan istek ve gecikme. Alan doğruluğu yazım biçimi gruplarına göre de verilir.
 - **Yapılandırmalar** (`llama3.2:3b`, sıcaklık 0, seed 42):
   - **temel:** kural ve regex tabanlı çıkarıcı ([degerlendirme/regex_temel.py](degerlendirme/regex_temel.py)); LLM yok.
@@ -122,7 +122,7 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 | İlan olmayan metni ilan sanma | 0/3 | 2/3 | 2/3 | 2/3 |
 
 - **Regex bu kümede daha iyi, ama bu sonuç iyimser.** Test kümesi etiketleme kurallarından üretildi; regex kuralları da aynı kurallardan, örnekler görülerek yazıldı. Gerçek ilanlarda yazım çok daha çeşitlidir. Adil bir karşılaştırma için regex'i yazanın görmediği ilanlarla ayrıca ölçmek gerekir.
-- **C'nin kalan hataları (32 alan):** satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma (10); mahalleyi ilçeye ekleme (4); "aidat yok" ifadesini 0 yerine boş bırakma (4); il yazan 3 ilanda ili boş bırakma; "soba" ve "merkezi sistem" ifadelerini okuyamama (3); yazıyla verilen sayılarda yanılma (2).
+- **C'nin kalan hataları (32 alan;** sınıflar, nedenler ve öneriler: [rapor/hata_analizi.md](rapor/hata_analizi.md)**):** satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma (10); mahalleyi ilçeye ekleme (4); "aidat yok" ifadesini 0 yerine boş bırakma (4); il yazan 3 ilanda ili boş bırakma; "soba" ve "merkezi sistem" ifadelerini okuyamama (3); yazıyla verilen sayılarda yanılma (2).
 - **81 il kısıtının yan etkisi:** Model ilçe adını artık şehir alanına yazamıyor, ama bunun yerine benzer bir il yazabiliyor ("Esenyurt" için "Eskişehir"). C'deki kontrol bu yüzden eklendi: metinde geçmeyen il kullanıcıya gösterilmiyor.
 
 **İlk gözlemler** (15 Aralık, elle yapılan denemeler):
@@ -133,16 +133,16 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 
 ## Kaynak ölçümü
 
-Son ölçüm 15 Aralık 2026'da `make olcum` ile alındı: [rapor/olcum.md](rapor/olcum.md). Ölçüm CPU'da, GPU kullanılmadan yapıldı. Bilgisayarda Intel Core i7-12650H işlemci ve 32 GB RAM var; Docker Desktop sanal makinesine 16 çekirdek ve 15,5 GB bellek ayrılmış.
+Son ölçüm 29 Aralık 2026'da son sistemle (C) `make olcum` ile alındı: [rapor/olcum.md](rapor/olcum.md). Ölçüm CPU'da, GPU kullanılmadan yapıldı. Bilgisayarda Intel Core i7-12650H işlemci ve 32 GB RAM var; Docker Desktop sanal makinesine 16 çekirdek ve 15,5 GB bellek ayrılmış.
 
 | Ölçüt | Değer |
 |---|---|
-| Üretim hızı | 5,5 token/s (20 isteğin ortalaması) |
-| Gecikme p50 / p95 | 17,0 / 18,3 sn |
-| Soğuk ilk istek | 32,4 sn (model yükleme 4,3 sn) |
-| Bellek (`docker stats`) | ollama 4,5 GiB · api 59 MiB · web 14 MiB |
+| Üretim hızı | 6,2 token/s (20 isteğin ortalaması) |
+| Gecikme p50 / p95 | 14,2 / 18,0 sn |
+| Soğuk ilk istek | 43,7 sn (model yükleme 4,3 sn) |
+| Bellek (`docker stats`) | ollama 2,7 GiB · api 57 MiB · web 14 MiB |
 
-Bellek değeri, model bellekteyken ölçüldü ve dosya önbelleğini de içeriyor. "8 GB RAM'li, GPU'suz bilgisayarda çalışır" şartı ollama servisine 3 GB bellek sınırı konarak denendi: [rapor/bellek_8gb.md](rapor/bellek_8gb.md). Bu ölçümler A ile yapıldı; yeni istem daha uzun olduğu için hız final sürümünde yeniden ölçülecek.
+Bellek, model bellekteyken ölçüldü. İlk sistemle (15 Aralık) p50 / p95 17,0 / 18,3 sn, soğuk ilk istek 32,4 sn çıkmıştı. Yeni sistem istemi daha uzun olduğu için (yaklaşık 1.550 token; önceki yaklaşık 600) ilk istek uzadı; istem bellekte tutulduğu için sonraki istekler yavaşlamadı. "8 GB RAM'li, GPU'suz bilgisayarda çalışır" şartı ollama servisine 3 GB bellek sınırı konarak denendi: [rapor/bellek_8gb.md](rapor/bellek_8gb.md).
 
 ## Güvenlik ve gizlilik
 

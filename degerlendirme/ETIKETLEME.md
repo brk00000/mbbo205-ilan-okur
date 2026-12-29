@@ -33,3 +33,11 @@ Test kümesindeki (`test_kumesi.jsonl`) her ilanın beklenen cevabı bu kurallar
 | `duzgun` | Düzgün yazılmış ilan: büyük harf, Türkçe karakter ve noktalama yerinde |
 | `gunluk` | Günlük dil: küçük harf, kısaltma; Türkçe karakter ya da noktalama eksik |
 | `ilan_degil` | Kiralık konut ilanı olmayan metin; beklenen cevabın bütün alanları `null` |
+
+## Elle kontrol (G6)
+
+Örnekler ve beklenen cevaplar bir LLM (Claude) yardımıyla yazıldığı için hepsi bir ekip üyesi tarafından kontrol edildi.
+
+- **Kontrol eden:** Berk Kurt (R1) · **Tarih:** 29 Aralık 2026 · **Kapsam:** 35 örneğin hepsi (t01–t35)
+- **Sonuç:** 35 örneğin beklenen cevabı doğru bulundu; hiçbir etiket değişmedi.
+- **Kontrolde ayrıca bakılan üç kural:** satılık ilanda ve kiralık dükkânda bütün alanlar boş; brüt ve net m² birlikte yazıyorsa net alınıyor; yalnız brüt yazıyorsa (t33) brüt alınıyor.

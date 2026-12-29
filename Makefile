@@ -10,9 +10,9 @@ export MODEL_ADI
 # Araç konteyneri rapor/ klasörüne bu bilgisayarın kullanıcısı olarak yazsın (Linux'ta izin sorunu olmasın).
 export YEREL_KULLANICI := $(shell id -u 2>/dev/null || echo 0):$(shell id -g 2>/dev/null || echo 0)
 ARACLAR = $(COMPOSE) --profile araclar run --rm
-# make degerlendir hangi yapılandırmaları çalıştırsın: temel (regex) ve A (çalışan sistem).
+# make degerlendir hangi yapılandırmaları çalıştırsın: temel (regex) ve C (çalışan sistem).
 # Yalnız regex için: make degerlendir YAPILANDIRMA=temel (model gerekmez, birkaç saniye sürer).
-YAPILANDIRMA ?= temel,A
+YAPILANDIRMA ?= temel,C
 
 .DEFAULT_GOAL := yardim
 .PHONY: yardim kur model demo test degerlendir guvenlik olcum durdur loglar

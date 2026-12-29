@@ -66,7 +66,7 @@ async function gonder() {
   }
   buton.disabled = true;
   sonuc.className = "kart gizli";
-  durumGoster("Model ilanı okuyor… İlk istek 10–30 saniye sürebilir.", "yukleniyor");
+  durumGoster("Model ilanı okuyor… İlk istek bir dakika kadar sürebilir.", "yukleniyor");
   try {
     const yanit = await fetch("api/cikar", {
       method: "POST",

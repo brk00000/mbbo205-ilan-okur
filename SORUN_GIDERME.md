@@ -34,9 +34,9 @@ Programı kapatamıyorsanız docker-compose.yml dosyasında web servisindeki "80
 
 ## 4. İlk istek çok uzun sürüyor
 
-Belirti: Sistem açıldıktan sonraki ilk istek 30 saniye kadar sürüyor.
+Belirti: Sistem açıldıktan sonraki ilk istek 45 saniye kadar sürüyor.
 
-Neden: Model ilk istekte diskten belleğe yükleniyor. Sonraki istekler GPU'suz bir bilgisayarda yaklaşık 13-19 saniye sürüyor (ölçüm: rapor/olcum.md). Model son istekten sonra 30 dakika bellekte kalır; bu sürede istek gelmezse sıradaki istek yine yavaş olur.
+Neden: Model ilk istekte diskten belleğe yükleniyor ve sistem istemini baştan okuyor. Sonraki istekler GPU'suz bir bilgisayarda yaklaşık 10-19 saniye sürüyor (ölçüm: rapor/olcum.md). Model son istekten sonra 30 dakika bellekte kalır; bu sürede istek gelmezse sıradaki istek yine yavaş olur.
 
 Çözüm: Bu normaldir. Tanıtımdan önce bir örnek ilan gönderip modeli belleğe yükleyin.
 

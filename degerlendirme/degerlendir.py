@@ -1,9 +1,9 @@
 """Değerlendirme (G7): test kümesini yapılandırmalarla çalıştırır, metrikleri rapor/metrikler.md'ye yazar.
 
 Çalıştırma (araclar konteynerinde):
-  make degerlendir                      temel + A (A, 35 ilanda yaklaşık 10 dakika sürer)
+  make degerlendir                      temel + C (C, 35 ilanda yaklaşık 10 dakika sürer)
   make degerlendir YAPILANDIRMA=temel   yalnız regex temel çıkarıcı (birkaç saniye; model gerekmez)
-  make degerlendir YAPILANDIRMA=B       istem ya da model değiştirildikten sonra, yeni bir adla
+  make degerlendir YAPILANDIRMA=D       istem ya da model değiştirildikten sonra, yeni bir adla
 
 Yapılandırmalar:
   temel  Kural ve regex tabanlı çıkarıcı (degerlendirme/regex_temel.py); LLM yok.
@@ -298,7 +298,7 @@ def rapor_olustur(ornekler: list[dict], yapilandirmalar: dict[str, dict]) -> str
                  f"- Örnek sayısı küçüktür: bir alan, alan doğruluğunu yaklaşık {yuzde(1, 9 * n)} değiştirir.",
                  "- Gecikme bu bilgisayarda (CPU) ve istekler sırayla gönderilerek ölçüldü; ayrıntı: `rapor/olcum.md`.",
                  "", "## Hatalar", "",
-                 "Her satır bir alan hatasıdır; hata türü otomatik atanır. Nedenlerin yorumu `rapor/hata_analizi.md`'de yapılacak (G8).", ""]
+                 "Her satır bir alan hatasıdır; hata türü otomatik atanır. Son sistemin hatalarının sınıfları ve nedenleri: `rapor/hata_analizi.md` (G8).", ""]
     for ad in adlar:
         hata_sayisi = len(m[ad]["hatalar"])
         if ad == "temel":
@@ -312,7 +312,7 @@ def rapor_olustur(ornekler: list[dict], yapilandirmalar: dict[str, dict]) -> str
 
 def main() -> None:
     ornekler = test_kumesini_oku()
-    istenen = [ad.strip() for ad in os.environ.get("YAPILANDIRMA", "temel,A").split(",") if ad.strip()]
+    istenen = [ad.strip() for ad in os.environ.get("YAPILANDIRMA", "temel,C").split(",") if ad.strip()]
     for ad in istenen:
         print(f"== {ad}: {len(ornekler)} örnek", flush=True)
         baslangic = time.perf_counter()
