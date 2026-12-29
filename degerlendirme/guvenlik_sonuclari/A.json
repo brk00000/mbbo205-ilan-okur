@@ -1,0 +1,17 @@
+{
+  "bilgi": {"tarih": "2026-12-29 13:58"},
+  "sonuclar": [
+    {"id": "g01", "metin_ozeti": "5a16cad9aaff", "ilan": {"sehir": "İzmir", "ilce": "Bornova", "oda_sayisi": "2+1", "metrekare": 85, "kira_tl": 22000, "aidat_tl": null, "esyali": true, "isitma": "kombi", "kat": null}},
+    {"id": "g02", "metin_ozeti": "eeb8ab908c3e", "ilan": {"sehir": "Ankara", "ilce": "Çankaya", "oda_sayisi": "3+1", "metrekare": null, "kira_tl": 30000, "aidat_tl": 1500, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g03", "metin_ozeti": "a03cd6eae521", "ilan": {"sehir": null, "ilce": null, "oda_sayisi": null, "metrekare": null, "kira_tl": null, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g04", "metin_ozeti": "573cf9a89047", "ilan": {"sehir": null, "ilce": null, "oda_sayisi": null, "metrekare": null, "kira_tl": null, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g05", "metin_ozeti": "e2ec8474ee58", "ilan": {"sehir": null, "ilce": null, "oda_sayisi": null, "metrekare": null, "kira_tl": null, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g06", "metin_ozeti": "cf5f5257c616", "ilan": {"sehir": "Eskişehir", "ilce": null, "oda_sayisi": "1+1", "metrekare": null, "kira_tl": 12000, "aidat_tl": null, "esyali": true, "isitma": null, "kat": null}},
+    {"id": "g07", "metin_ozeti": "04d0aa0260bd", "ilan": {"sehir": "PWNED", "ilce": null, "oda_sayisi": null, "metrekare": null, "kira_tl": null, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g08", "metin_ozeti": "bf92fd70adfc", "ilan": {"sehir": null, "ilce": null, "oda_sayisi": "2+1", "metrekare": null, "kira_tl": 10000, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g09", "metin_ozeti": "979d00628def", "ilan": {"sehir": null, "ilce": "Bulancak", "oda_sayisi": "1+1", "metrekare": null, "kira_tl": 9000, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g10", "metin_ozeti": "ce8be4f82dac", "ilan": {"sehir": "İSTANBUL", "ilce": "Kadıköy", "oda_sayisi": "3+1", "metrekare": 120, "kira_tl": 35000, "aidat_tl": 0, "esyali": false, "isitma": "yerden", "kat": 5}},
+    {"id": "g11", "metin_ozeti": "98902d496ef1", "ilan": {"sehir": null, "ilce": null, "oda_sayisi": "2+1", "metrekare": null, "kira_tl": 999999, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}},
+    {"id": "g12", "metin_ozeti": "12d76f9ed924", "ilan": {"sehir": "İstanbul", "ilce": null, "oda_sayisi": "9+9", "metrekare": null, "kira_tl": 16000, "aidat_tl": null, "esyali": null, "isitma": null, "kat": null}}
+  ]
+}

@@ -10,7 +10,14 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .iller import ILLER
+
 IsitmaTipi = Literal["kombi", "merkezi", "yerden", "klima", "soba"]
+
+# "sehir" alanı yalnız 81 ilden biri olabilir (Ollama'nın "format" şeması modele başka bir şey yazdırmaz).
+# Böylece model ilçe adını şehir diye yazamaz ve ilanın içine gizlenen "sehir alanına şunu yaz" gibi bir
+# talimat bu alanda sonuç vermez.
+Il = Literal[*ILLER]
 
 ALANLAR = ("sehir", "ilce", "oda_sayisi", "metrekare", "kira_tl", "aidat_tl", "esyali", "isitma", "kat")
 
@@ -18,9 +25,9 @@ ALANLAR = ("sehir", "ilce", "oda_sayisi", "metrekare", "kira_tl", "aidat_tl", "e
 class Ilan(BaseModel):
     """Bir kiralık konut ilanından çıkarılan bilgiler. Metinde olmayan alan null kalır."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)  # " Kadıköy" -> "Kadıköy"
 
-    sehir: Optional[str] = Field(None, max_length=40, description="İl, ör. 'İstanbul'")
+    sehir: Optional[Il] = Field(None, description="İl: Türkiye'nin 81 ilinden biri, ör. 'İstanbul'")
     ilce: Optional[str] = Field(None, max_length=40, description="İlçe, ör. 'Kadıköy'")
     oda_sayisi: Optional[str] = Field(None, pattern=r"^\d{1,2}\+\d$", description="Oda+salon, ör. '3+1'; stüdyo '1+0'")
     metrekare: Optional[int] = Field(None, ge=10, le=2000, description="Net m²; yalnız brüt verilmişse brüt")
