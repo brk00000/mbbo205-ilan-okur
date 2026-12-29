@@ -62,7 +62,7 @@ make demo    # sağlık kontrolü + örnek istek; ardından tarayıcıda http://
 
 Her serviste sağlık kontrolü (healthcheck) tanımlı; `api`, `ollama` sağlıklı olmadan, `web` de `api` sağlıklı olmadan başlamaz.
 
-**LLM boru hattı** (`api/app/llm.py`): sistem istemi (`api/app/istemler/sistem.txt`) + ilan metni + JSON şeması → Ollama (`format` parametresi; sıcaklık 0, seed 42, `num_ctx` 4096) → Pydantic ile doğrulama (`api/app/sema.py`) → geçersizse modelin hatalı cevabı ve hata özeti konuşmaya eklenip **bir kez** daha denenir (sıcaklık 0'da aynı istek aynı cevabı vereceği için) → yine geçersizse kullanıcıya anlaşılır bir hata mesajı döner. Son olarak modelin yazdığı il metinde geçmiyorsa silinir (`api/app/iller.py`).
+**LLM boru hattı** (`api/app/llm.py`): sistem istemi (`api/app/istemler/sistem.txt`) + ilan metni + JSON şeması → Ollama (`format` parametresi; sıcaklık 0, seed 42, `num_ctx` 4096) → Pydantic ile doğrulama (`api/app/sema.py`) → geçersizse modelin hatalı cevabı ve hata özeti konuşmaya eklenip **bir kez** daha denenir (sıcaklık 0'da aynı istek aynı cevabı vereceği için) → yine geçersizse kullanıcıya anlaşılır bir hata mesajı döner. Son olarak iki kontrol yapılır: modelin yazdığı il metinde geçmiyorsa silinir (`api/app/iller.py`); metinde hem brüt hem net alan yazıyorsa net alınır (`api/app/metrekare.py`).
 
 ### API
 
@@ -108,7 +108,7 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
   - **temel:** kural ve regex tabanlı çıkarıcı ([degerlendirme/regex_temel.py](degerlendirme/regex_temel.py)); LLM yok.
   - **A:** ilk sistem; sıfır örnekli istem + JSON şeması.
   - **B:** A + yeni istem (adım adım kurallar, 6 örnek, son kontrol listesi) + `sehir` alanı şemada 81 ille sınırlı.
-  - **C (çalışan sistem):** B + modelin yazdığı il metinde geçmiyorsa silinir.
+  - **C (çalışan sistem):** B + iki sunucu kontrolü: metinde geçmeyen il silinir; hem brüt hem net m² yazıyorsa net alınır.
 - **İstem nasıl seçildi?** 13 istem çeşidi, test kümesinden ayrı 24 ilanlık bir geliştirme kümesinde karşılaştırıldı: [rapor/istem_denemeleri.md](rapor/istem_denemeleri.md).
 
 **Sonuçlar** (`make degerlendir`; bütün tablolar ve hataların listesi: [rapor/metrikler.md](rapor/metrikler.md)):
@@ -122,8 +122,8 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 | İlan olmayan metni ilan sanma | 0/3 | 2/3 | 2/3 | 2/3 |
 
 - **Regex bu kümede daha iyi, ama bu sonuç iyimser.** Test kümesi etiketleme kurallarından üretildi; regex kuralları da aynı kurallardan, örnekler görülerek yazıldı. Gerçek ilanlarda yazım çok daha çeşitlidir. Adil bir karşılaştırma için regex'i yazanın görmediği ilanlarla ayrıca ölçmek gerekir.
-- **C'nin kalan hataları (32 alan;** sınıflar, nedenler ve öneriler: [rapor/hata_analizi.md](rapor/hata_analizi.md)**):** satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma (10); mahalleyi ilçeye ekleme (4); "aidat yok" ifadesini 0 yerine boş bırakma (4); il yazan 3 ilanda ili boş bırakma; "soba" ve "merkezi sistem" ifadelerini okuyamama (3); yazıyla verilen sayılarda yanılma (2).
-- **81 il kısıtının yan etkisi:** Model ilçe adını artık şehir alanına yazamıyor, ama bunun yerine benzer bir il yazabiliyor ("Esenyurt" için "Eskişehir"). C'deki kontrol bu yüzden eklendi: metinde geçmeyen il kullanıcıya gösterilmiyor.
+- **C'nin kalan hataları (32 alan):** satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma (10); mahalleyi ilçeye ekleme (4); "aidat yok" ifadesini 0 yerine boş bırakma (4); il yazan 3 ilanda ili boş bırakma; "soba" ve "merkezi sistem" ifadelerini okuyamama (3); yazıyla verilen sayılarda yanılma (2). Bütün sınıflar, nedenler ve öneriler: [rapor/hata_analizi.md](rapor/hata_analizi.md) (G8).
+- **81 il kısıtının yan etkisi:** Model ilçe adını artık şehir alanına yazamıyor, ama bunun yerine benzer bir il yazabiliyor ("Esenyurt" için "Eskişehir"). C'deki il kontrolü bu yüzden eklendi: metinde geçmeyen il kullanıcıya gösterilmiyor.
 
 **İlk gözlemler** (15 Aralık, elle yapılan denemeler):
 

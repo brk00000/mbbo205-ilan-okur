@@ -4,8 +4,10 @@ Akış: sistem istemi + ilan metni -> Ollama /api/chat (format = JSON şeması, 
       -> Pydantic doğrulaması -> geçersizse hatayı modele bildirip bir kez daha deneme
       -> yine geçersizse CikarimHatasi (API bunu kullanıcıya anlaşılır bir mesajla iletir).
 
-Son kontrol: modelin yazdığı il ilan metninde geçmiyorsa sehir boş bırakılır. Şema yalnız 81 ile izin
-verdiği için model, il yazmayan bir ilanda "Esenyurt" yerine benzer bir il ("Eskişehir") yazabiliyor.
+Son kontroller (doğrulanan cevap metinle karşılaştırılır):
+- Modelin yazdığı il metinde geçmiyorsa sehir boş bırakılır (iller.py). Şema yalnız 81 ile izin verdiği
+  için model, il yazmayan bir ilanda "Esenyurt" yerine benzer bir il ("Eskişehir") yazabiliyor.
+- Metinde hem brüt hem net alan yazıyorsa metrekare net değer olur (metrekare.py).
 
 Sıcaklık 0 ve sabit seed'de aynı isteği tekrar göndermek aynı cevabı üretir. Bu yüzden ikinci
 denemede modelin önceki cevabı ve doğrulama hatası konuşmaya eklenir; girdi değiştiği için
@@ -23,6 +25,7 @@ import httpx
 from pydantic import ValidationError
 
 from .iller import il_metinde_yaziyor
+from .metrekare import net_metrekare
 from .sema import Ilan, ollama_semasi
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
@@ -99,6 +102,8 @@ def cikar(metin: str, model: str = MODEL_ADI, deneme_sayisi: int = 2) -> dict:
             continue
         if ilan.sehir and not il_metinde_yaziyor(ilan.sehir, metin):
             ilan.sehir = None
+        if ilan.metrekare is not None:
+            ilan.metrekare = net_metrekare(metin) or ilan.metrekare
         return {
             "ilan": ilan,
             "deneme": deneme,

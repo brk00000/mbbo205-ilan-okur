@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from app import llm, main
 from app.iller import ILLER, il_metinde_yaziyor
+from app.metrekare import net_metrekare
 from app.sema import ALANLAR, Ilan, ollama_semasi
 
 ORNEK_ILAN = {
@@ -165,3 +166,30 @@ def test_metinde_yazmayan_il_bos_birakilir(istemci, sahte_model):
     sahte_model({**ORNEK_ILAN, "sehir": "Eskişehir", "ilce": "Esenyurt"})
     ilan = istemci.post("/cikar", json={"metin": "Esenyurt'ta kiralık 3+1 daire."}).json()["ilan"]
     assert (ilan["sehir"], ilan["ilce"]) == (None, "Esenyurt")
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("3 oda 1 salon, 120 m² brüt, net 105. 4 katlı binanın 3. katı.", 105),  # make demo'nun örneği
+    ("130 m² brüt, 110 m² net.", 110),
+    ("Net 90 m², brüt 105 m².", 90),
+    ("Brüt: 135 m² | Net: 120 m² | Kat: 4", 120),
+    ("brut 120 net 105 m2", 105),
+    ("Brüt 150 m². 12 katlı binanın 9. katı.", None),               # yalnız brüt: modelin cevabı kalır
+    ("Net 85 m², binanın 2. katında.", None),                       # yalnız net: modelin cevabı kalır
+    ("Brüt 120 m². Kira net 18.000 TL, aidat 500 TL.", None),       # "net" kirayla ilgili
+    ("105 m2 net 120 m2 brüt", None),                               # hangisi olduğu belirsiz
+])
+def test_net_metrekare(metin, beklenen):
+    assert net_metrekare(metin) == beklenen
+
+
+def test_brut_ve_net_birlikteyse_net_alinir(istemci, sahte_model):
+    sahte_model({**ORNEK_ILAN, "metrekare": 120})
+    metin = "İstanbul Kadıköy'de 3+1 daire, 120 m² brüt, net 105. Kira 32 bin."
+    assert istemci.post("/cikar", json={"metin": metin}).json()["ilan"]["metrekare"] == 105
+
+
+def test_ilan_olmayan_metinde_metrekare_bos_kalir(istemci, sahte_model):
+    sahte_model(BOS_ILAN)
+    metin = "Satılık 3+1 daire, 140 m² brüt, 120 m² net. Fiyat 4.500.000 TL."
+    assert istemci.post("/cikar", json={"metin": metin}).json()["ilan"]["metrekare"] is None

@@ -46,7 +46,7 @@ Not: Regex temel çıkarıcıyı, test kümesini yazan Claude örnekleri görere
 |---|---|---|
 | `api/app/istemler/sistem.txt` (R2) | Sistem istemini yeniden yazdı; 13 çeşidi geliştirme kümesinde karşılaştırdı | `rapor/istem_denemeleri.md`; seçilen istem test kümesinde bir kez ölçüldü |
 | `degerlendirme/gelistirme_kumesi.jsonl` | 24 sentetik geliştirme ilanını ve beklenen cevaplarını yazdı | Şemaya uygunluğu ve test kümesiyle ortak metin olmadığı testle denetleniyor |
-| `api/app/iller.py`, `api/app/sema.py`, `api/app/llm.py` (il kısıtı ve il kontrolü) | Şehri 81 ille sınırladı, metinde geçmeyen ili silen kontrolü yazdı | `make test`; test kümesi ölçümü (B ve C) |
+| `api/app/iller.py`, `api/app/metrekare.py`, `api/app/sema.py`, `api/app/llm.py` | Şehri 81 ille sınırladı; metinde geçmeyen ili silen ve net m²'yi seçen iki kontrolü yazdı | `make test`; test kümesi ölçümü (B ve C) |
 | `degerlendirme/guvenlik_vakalari.jsonl` (R2), `degerlendirme/guvenlik.py` | 6 vakayı JSONL biçimine çevirdi, 6 zor vaka ve `make guvenlik` betiğini yazdı | Vakalar çalışan sistemde denendi: `rapor/guvenlik.md` |
 | `rapor/hata_analizi.md` (R1) | Son sistemin 32 hatasını sınıflandırdı, neden ve önerileri yazdı | Sınıflar ham cevaplarla betikle karşılaştırıldı: 32 hatanın her biri tam bir sınıfta |
 | `degerlendirme/test_kumesi.jsonl` | Kontrol sayfasını hazırladı; örnekleri değiştirmedi | Berk 35 örneğin beklenen cevabını tek tek kontrol etti (29 Aralık) |

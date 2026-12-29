@@ -65,8 +65,8 @@ Yeni istem kat, ilçe ve şehirde belirgin biçimde daha iyi; aidatta ise daha k
 
 ## Sonraki adım
 
-1. **Kural ve modeli birlikte kullanmak.** Kural tabanlı temel çıkarıcı bu 32 alanın 30'unda doğru cevap veriyor. "Aidat yok", "soba", "bodrum" ve yazıyla verilen sayılar gibi açık kalıpları kurallar, serbest yazılmış kısımları model okuyabilir. Kurallar bu ilanlar görülerek yazıldığı için gerçek kazanç daha küçük olabilir.
+1. **Kural ve modeli birlikte kullanmak.** Son sistem bunu iki yerde yapıyor: metinde geçmeyen ili siliyor, brüt ile net birlikte yazıyorsa neti alıyor. Kural tabanlı temel çıkarıcı bu 32 alanın 30'unda doğru cevap veriyor. "Aidat yok", "soba", "bodrum" ve yazıyla verilen sayılar gibi açık kalıpları kurallar, serbest yazılmış kısımları model okuyabilir. Kurallar bu ilanlar görülerek yazıldığı için gerçek kazanç daha küçük olabilir.
 2. **İlan türüne önce bakmak.** Hataların yaklaşık üçte biri (10/32) yalnız iki ilandan geliyor.
 3. **İlçe listesi eklemek.** Sınıf 2 ve 8'deki 6 hatayı hedefler.
 
-Bu öneriler uygulanmadı. Hatalar test kümesinde görüldü; bunları düzeltip yine aynı kümede ölçmek sonucu olduğundan iyi gösterir. Önce yeni ilanlar yazılmalı, değişiklikler onlarla ölçülmeli.
+Bu üç öneri uygulanmadı. Hatalar test kümesinde görüldü; bunları düzeltip yine aynı kümede ölçmek sonucu olduğundan iyi gösterir. Önce yeni ilanlar yazılmalı, değişiklikler onlarla ölçülmeli.

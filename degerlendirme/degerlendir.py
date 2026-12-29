@@ -46,7 +46,7 @@ ACIKLAMALAR = {
     "temel": "Kural ve regex tabanlı çıkarıcı (`degerlendirme/regex_temel.py`); LLM yok",
     "A": "İlk sistem (Aralık ortası): sıfır örnekli sistem istemi + JSON şeması + geçersiz cevapta 1 yeniden deneme",
     "B": "A + yeni sistem istemi (adım adım kurallar, 6 örnek, son kontrol listesi) + şemada `sehir` 81 ille sınırlı",
-    "C": "B + sunucu kontrolü: modelin yazdığı il metinde geçmiyorsa `sehir` boş bırakılır (son sistem)",
+    "C": "B + iki sunucu kontrolü: metinde geçmeyen il silinir; hem brüt hem net m² yazıyorsa net alınır (son sistem)",
 }
 GRUPLAR = {
     "duzgun": "Düzgün yazılmış ilan",

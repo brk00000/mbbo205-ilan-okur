@@ -4,7 +4,7 @@
 
 - **Test kümesi:** `degerlendirme/test_kumesi.jsonl`, 35 örnek (32 kiralık konut ilanı, 3 ilan olmayan metin). Beklenen cevaplar `degerlendirme/ETIKETLEME.md` kurallarıyla yazıldı.
 - **Karşılaştırma:** her alan beklenen değerle birebir karşılaştırılır (9 alan × 35 örnek = 315 alan). Şemaya uymayan cevabın 9 alanı da yanlış sayılır.
-- **Rapor tarihi:** 2026-12-29 14:58 (TSİ)
+- **Rapor tarihi:** 2026-12-29 15:19 (TSİ)
 
 ## Yapılandırmalar
 
@@ -13,7 +13,7 @@
 | **temel** | Kural ve regex tabanlı çıkarıcı (`degerlendirme/regex_temel.py`); LLM yok | — | — | 2026-12-16 23:42 |
 | **A** | İlk sistem (Aralık ortası): sıfır örnekli sistem istemi + JSON şeması + geçersiz cevapta 1 yeniden deneme | llama3.2:3b | sıcaklık 0 · seed 42 · num_ctx 4096 | 2026-12-16 23:51 |
 | **B** | A + yeni sistem istemi (adım adım kurallar, 6 örnek, son kontrol listesi) + şemada `sehir` 81 ille sınırlı | llama3.2:3b | sıcaklık 0 · seed 42 · num_ctx 4096 | 2026-12-29 13:51 |
-| **C** | B + sunucu kontrolü: modelin yazdığı il metinde geçmiyorsa `sehir` boş bırakılır (son sistem) | llama3.2:3b | sıcaklık 0 · seed 42 · num_ctx 4096 | 2026-12-29 14:58 |
+| **C** | B + iki sunucu kontrolü: metinde geçmeyen il silinir; hem brüt hem net m² yazıyorsa net alınır (son sistem) | llama3.2:3b | sıcaklık 0 · seed 42 · num_ctx 4096 | 2026-12-29 15:19 |
 
 ## Ana tablo
 
@@ -28,7 +28,7 @@
 | İlan olmayan metni ilan sanma | 0/3 | 2/3 | 2/3 | 2/3 |
 | Kiralık ilanı reddetme (bütün alanları boş bırakma) | 0/32 | 0/32 | 0/32 | 0/32 |
 | İkinci denemeye kalan istek | — | 0/35 | 1/35 | 1/35 |
-| Gecikme p50 / p95 (örnek başına) | <1 ms / <1 ms | 14,6 sn / 16,8 sn | 18,0 sn / 36,5 sn | 14,3 sn / 19,1 sn |
+| Gecikme p50 / p95 (örnek başına) | <1 ms / <1 ms | 14,6 sn / 16,8 sn | 18,0 sn / 36,5 sn | 14,5 sn / 18,0 sn |
 
 > **Not (B):** B ölçülürken bilgisayar başka bir iş için de kullanıldı; gecikmesi A ile karşılaştırılamaz. Doğruluk bundan etkilenmez.
 
