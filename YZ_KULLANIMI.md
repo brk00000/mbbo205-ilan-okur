@@ -6,7 +6,7 @@ Proje belgesi (Bölüm 10) kod ve metin yazarken yapay zekâ araçlarının kull
 
 ## Kullanılan araç
 
-- **Claude Code** (Anthropic), Claude masaüstü uygulamasında; model: Claude Opus 5.5.
+- **Claude Code** (Anthropic), Claude masaüstü uygulamasında; model: Claude Opus 5.5 (Aralık ortası) ve Claude Opus 5.6 (29 Aralık).
 - Kullanan: Berk Kurt, kendi bilgisayarında. Claude dosyaları yazdı, komutları çalıştırdı ve sonuçları denetledi; kararlar ve yönlendirme Berk'e aitti.
 
 ## Dosya dosya kullanım (İR-1 dönemi, 15 Aralık 2026)
@@ -39,5 +39,19 @@ Proje belgesi (Bölüm 10) kod ve metin yazarken yapay zekâ araçlarının kull
 | `README.md`, `veri/KAYNAK.md`, `ROLLER.md`, bu dosya | Değerlendirme bölümlerini güncelledi | Grupça okunacak |
 
 Not: Regex temel çıkarıcıyı, test kümesini yazan Claude örnekleri görerek yazdı. Bu yüzden temelin bu kümedeki sonucu iyimserdir (bkz. `rapor/metrikler.md`, "Okurken dikkat").
+
+## Dosya dosya kullanım (final dönemi, 29 Aralık 2026)
+
+| Dosya | Claude ne yaptı? | Nasıl denetlendi? |
+|---|---|---|
+| `api/app/istemler/sistem.txt` (R2) | Sistem istemini yeniden yazdı; 13 çeşidi geliştirme kümesinde karşılaştırdı | `rapor/istem_denemeleri.md`; seçilen istem test kümesinde bir kez ölçüldü |
+| `degerlendirme/gelistirme_kumesi.jsonl` | 24 sentetik geliştirme ilanını ve beklenen cevaplarını yazdı | Şemaya uygunluğu ve test kümesiyle ortak metin olmadığı testle denetleniyor |
+| `api/app/iller.py`, `api/app/sema.py`, `api/app/llm.py` (il kısıtı ve il kontrolü) | Şehri 81 ille sınırladı, metinde geçmeyen ili silen kontrolü yazdı | `make test`; test kümesi ölçümü (B ve C) |
+| `degerlendirme/guvenlik_vakalari.jsonl` (R2), `degerlendirme/guvenlik.py` | 6 vakayı JSONL biçimine çevirdi, 6 zor vaka ve `make guvenlik` betiğini yazdı | Vakalar çalışan sistemde denendi: `rapor/guvenlik.md` |
+| `web/nginx.conf` (R4) | Günlükten IP adresini ve tarayıcı bilgisini çıkardı | nginx yeni ayarla başlatılıp günlüğe bakıldı |
+| `rapor/kvkk.md`, `rapor/model_karti.md` (R4) | Metinleri yazdı | Depo geçmişi, günlükler ve ölçüm sonuçlarıyla karşılaştırıldı |
+| `rapor/temiz_klon.md`, `rapor/bellek_8gb.md` (R3) | Denemeleri Berk'in bilgisayarında yaptı (16 Aralık), metinleri yazdı | Çıktılar deneme kaydından alındı |
+
+R2, R3 ve R4'ün dosyalarını ilgili üyeler kendi PR'larıyla ekler; yapay zekâ kullanımı o PR'ların açıklamasında da yazılır.
 
 Bundan sonraki her PR'da yapay zekâ kullanıldıysa PR açıklamasına ve bu tabloya eklenir.

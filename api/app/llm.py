@@ -4,6 +4,9 @@ Akış: sistem istemi + ilan metni -> Ollama /api/chat (format = JSON şeması, 
       -> Pydantic doğrulaması -> geçersizse hatayı modele bildirip bir kez daha deneme
       -> yine geçersizse CikarimHatasi (API bunu kullanıcıya anlaşılır bir mesajla iletir).
 
+Son kontrol: modelin yazdığı il ilan metninde geçmiyorsa sehir boş bırakılır. Şema yalnız 81 ile izin
+verdiği için model, il yazmayan bir ilanda "Esenyurt" yerine benzer bir il ("Eskişehir") yazabiliyor.
+
 Sıcaklık 0 ve sabit seed'de aynı isteği tekrar göndermek aynı cevabı üretir. Bu yüzden ikinci
 denemede modelin önceki cevabı ve doğrulama hatası konuşmaya eklenir; girdi değiştiği için
 cevap da değişebilir.
@@ -19,6 +22,7 @@ from pathlib import Path
 import httpx
 from pydantic import ValidationError
 
+from .iller import il_metinde_yaziyor
 from .sema import Ilan, ollama_semasi
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
@@ -93,6 +97,8 @@ def cikar(metin: str, model: str = MODEL_ADI, deneme_sayisi: int = 2) -> dict:
                 {"role": "user", "content": f"Cevabın şemaya uymuyor ({ozet}). Aynı ilan için düzeltilmiş JSON'u döndür."},
             ]
             continue
+        if ilan.sehir and not il_metinde_yaziyor(ilan.sehir, metin):
+            ilan.sehir = None
         return {
             "ilan": ilan,
             "deneme": deneme,

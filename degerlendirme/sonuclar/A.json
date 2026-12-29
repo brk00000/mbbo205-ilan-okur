@@ -1,5 +1,5 @@
 {
-  "bilgi": {"aciklama": "Çalışan sistem: sıfır örnekli sistem istemi + JSON şeması + geçersiz cevapta 1 yeniden deneme", "model": "llama3.2:3b", "ayarlar": "sıcaklık 0 · seed 42 · num_ctx 4096", "tarih": "2026-12-16 23:51", "sure_sn": 516.0},
+  "bilgi": {"aciklama": "İlk sistem (Aralık ortası): sıfır örnekli sistem istemi + JSON şeması + geçersiz cevapta 1 yeniden deneme", "model": "llama3.2:3b", "ayarlar": "sıcaklık 0 · seed 42 · num_ctx 4096", "tarih": "2026-12-16 23:51", "sure_sn": 516.0},
   "sonuclar": [
     {"id": "t01", "metin_ozeti": "a3278f2e1422", "sure_ms": 23354, "gecerli": true, "tahmin": {"sehir": "İzmir", "ilce": "Bornova", "oda_sayisi": "2+1", "metrekare": 85, "kira_tl": 18500, "aidat_tl": 600, "esyali": null, "isitma": "kombi", "kat": 2}, "deneme": 1, "token_s": 7.2, "hata": null},
     {"id": "t02", "metin_ozeti": "85be642b38fe", "sure_ms": 12641, "gecerli": true, "tahmin": {"sehir": "Ankara", "ilce": "Çankaya Bahçelievler", "oda_sayisi": "1+0", "metrekare": null, "kira_tl": 12000, "aidat_tl": 0, "esyali": false, "isitma": null, "kat": null}, "deneme": 1, "token_s": 7.4, "hata": null},

@@ -36,6 +36,7 @@ make demo    # sağlık kontrolü + örnek istek; ardından tarayıcıda http://
 | `make demo` | Sistemi başlatır, `/api/saglik` ve örnek bir `/api/cikar` isteği yapar |
 | `make test` | pytest testleri; model taklit edilir, Ollama gerekmez |
 | `make degerlendir` | Test kümesini regex temel çıkarıcı ve çalışan sistemle çalıştırır, `rapor/metrikler.md`'yi yazar (yaklaşık 10 dk; yalnız regex için `make degerlendir YAPILANDIRMA=temel`) |
+| `make guvenlik` | 12 güvenlik vakasını çalışan sistemde dener, `rapor/guvenlik.md`'yi yazar (yaklaşık 3 dk) |
 | `make olcum` | 1 soğuk + 20 istekle p50/p95 gecikme, token/s ve `docker stats` → `rapor/olcum.md` |
 | `make durdur` | Servisleri durdurur; model hacmi silinmez |
 | `make loglar` | Servis günlüklerini izler |
@@ -61,7 +62,7 @@ make demo    # sağlık kontrolü + örnek istek; ardından tarayıcıda http://
 
 Her serviste sağlık kontrolü (healthcheck) tanımlı; `api`, `ollama` sağlıklı olmadan, `web` de `api` sağlıklı olmadan başlamaz.
 
-**LLM boru hattı** (`api/app/llm.py`): sistem istemi (`api/app/istemler/sistem.txt`) + ilan metni + JSON şeması → Ollama (`format` parametresi; sıcaklık 0, seed 42, `num_ctx` 4096) → Pydantic ile doğrulama (`api/app/sema.py`) → geçersizse modelin hatalı cevabı ve hata özeti konuşmaya eklenip **bir kez** daha denenir (sıcaklık 0'da aynı istek aynı cevabı vereceği için) → yine geçersizse kullanıcıya anlaşılır bir hata mesajı döner.
+**LLM boru hattı** (`api/app/llm.py`): sistem istemi (`api/app/istemler/sistem.txt`) + ilan metni + JSON şeması → Ollama (`format` parametresi; sıcaklık 0, seed 42, `num_ctx` 4096) → Pydantic ile doğrulama (`api/app/sema.py`) → geçersizse modelin hatalı cevabı ve hata özeti konuşmaya eklenip **bir kez** daha denenir (sıcaklık 0'da aynı istek aynı cevabı vereceği için) → yine geçersizse kullanıcıya anlaşılır bir hata mesajı döner. Son olarak modelin yazdığı il metinde geçmiyorsa silinir (`api/app/iller.py`).
 
 ### API
 
@@ -87,7 +88,8 @@ curl -X POST http://localhost:8080/api/cikar -H "Content-Type: application/json"
 
 | Alan | Tür | Örnek |
 |---|---|---|
-| `sehir`, `ilce` | metin / null | "İstanbul", "Kadıköy" |
+| `sehir` | 81 ilden biri / null | "İstanbul" |
+| `ilce` | metin / null | "Kadıköy" |
 | `oda_sayisi` | "N+M" / null | "3+1" |
 | `metrekare` | tam sayı / null (net öncelikli) | 105 |
 | `kira_tl`, `aidat_tl` | tam sayı / null | 32000, 1250 |
@@ -102,26 +104,31 @@ Hangi ifadenin hangi değere dönüştüğü: [degerlendirme/ETIKETLEME.md](dege
 - **Test kümesi:** [degerlendirme/test_kumesi.jsonl](degerlendirme/test_kumesi.jsonl), **35 örnek**: 32 kiralık konut ilanı ve 3 ilan olmayan metin (satılık ilan, kiralık dükkân, konu dışı soru). Her örneğin bir yazım biçimi grubu var: düzgün yazım (26), günlük dil (6), ilan değil (3).
 - **Örneklerin kaynağı ve kontrolü (G6):** Örnekler ve beklenen cevapları Claude (bir LLM) yardımıyla yazıldı. Her örneği R1 (Berk Kurt) tek tek kontrol eder. **Kontrol durumu: bekliyor (35 örnek).**
 - **Metrikler:** JSON geçerliliği (şemaya uyan cevap), alan doğruluğu (9 alan × 35 örnek; beklenen değerle birebir eşleşme), tam doğru örnek, hata türleri (uydurma, atlama, yanlış değer, biçim hatası), ilan olmayan metni ilan sanma, ikinci denemeye kalan istek ve gecikme. Alan doğruluğu yazım biçimi gruplarına göre de verilir.
-- **Yapılandırmalar:** temel: kural ve regex tabanlı çıkarıcı ([degerlendirme/regex_temel.py](degerlendirme/regex_temel.py)); A: çalışan sistem, `llama3.2:3b` + sıfır örnekli istem + JSON şeması; B (plan, R2): az örnekli istem veya başka bir açık model; C (isteğe bağlı): şemasız, yalnız istemle JSON. LLM'li yapılandırmalarda sıcaklık 0, seed 42.
+- **Yapılandırmalar** (`llama3.2:3b`, sıcaklık 0, seed 42):
+  - **temel:** kural ve regex tabanlı çıkarıcı ([degerlendirme/regex_temel.py](degerlendirme/regex_temel.py)); LLM yok.
+  - **A:** ilk sistem; sıfır örnekli istem + JSON şeması.
+  - **B:** A + yeni istem (adım adım kurallar, 6 örnek, son kontrol listesi) + `sehir` alanı şemada 81 ille sınırlı.
+  - **C (çalışan sistem):** B + modelin yazdığı il metinde geçmiyorsa silinir.
+- **İstem nasıl seçildi?** 13 istem çeşidi, test kümesinden ayrı 24 ilanlık bir geliştirme kümesinde karşılaştırıldı: [rapor/istem_denemeleri.md](rapor/istem_denemeleri.md).
 
-**İlk sonuçlar** (`make degerlendir`, 16 Aralık; bütün tablolar ve hataların listesi: [rapor/metrikler.md](rapor/metrikler.md)):
+**Sonuçlar** (`make degerlendir`; bütün tablolar ve hataların listesi: [rapor/metrikler.md](rapor/metrikler.md)):
 
-| Metrik | temel (regex) | A (`llama3.2:3b`) |
-|---|---|---|
-| JSON geçerliliği | 35/35 | 35/35 (ikinci denemeye kalan yok) |
-| Alan doğruluğu (315 alan) | %98,4 | %80,3 |
-| Tam doğru örnek (9 alanın hepsi) | 30/35 | 8/35 |
-| İlan olmayan metni ilan sanma | 0/3 | 2/3 |
-| Gecikme p50 | <1 ms | 14,6 sn |
+| Metrik | temel (regex) | A | B | C |
+|---|---|---|---|---|
+| JSON geçerliliği | 35/35 | 35/35 | 35/35 | 35/35 |
+| Alan doğruluğu (315 alan) | %98,4 | %80,3 | %88,9 | **%89,8** |
+| Tam doğru örnek (9 alanın hepsi) | 30/35 | 8/35 | 14/35 | 15/35 |
+| Alan doğruluğu, günlük dille yazılmış 6 ilan | %92,6 | %72,2 | %87,0 | %90,7 |
+| İlan olmayan metni ilan sanma | 0/3 | 2/3 | 2/3 | 2/3 |
 
-- **Regex bu kümede daha iyi, ama bu sonuç iyimser.** Test kümesi etiketleme kurallarından üretildi; regex kuralları da aynı kurallardan, örnekler görülerek yazıldı. Regex yalnız il yazılmayan ilanlarda ve Türkçe karaktersiz yazılmış ilçelerde yanıldı. Gerçek ilanlarda yazım çok daha çeşitlidir. Adil bir karşılaştırma için regex'i yazanın görmediği ilanlarla ayrıca ölçmek gerekir.
-- **A'nın en sık hataları:** il ile ilçeyi karıştırma (35 ilanın 10'unda şehir alanına bir ilçe adı yazıldı; il ile ilçeyi ters alma, mahalleyi ilçeye ekleme); "giriş kat", "bahçe katı" ve "bodrum kat" ifadelerini okuyamama (6 ilanın 6'sında kat boş ya da 1; "zemin kat" doğru okundu); bazı m² değerlerini boş bırakma; "merkezi" ısıtmayı "kombi" sanma; satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma. Bazı uydurmalar sistem istemindeki örnek değerle aynı ("3+1").
-- **Alt gruplar:** A'nın alan doğruluğu düzgün yazılmış ilanlarda %84,2, günlük dille yazılmış ilanlarda %72,2 (yalnız 6 örnek; kesin sonuç değil).
+- **Regex bu kümede daha iyi, ama bu sonuç iyimser.** Test kümesi etiketleme kurallarından üretildi; regex kuralları da aynı kurallardan, örnekler görülerek yazıldı. Gerçek ilanlarda yazım çok daha çeşitlidir. Adil bir karşılaştırma için regex'i yazanın görmediği ilanlarla ayrıca ölçmek gerekir.
+- **C'nin kalan hataları (32 alan):** satılık ilanı ve kiralık dükkânı kiralık konut ilanı sanma (10); mahalleyi ilçeye ekleme (4); "aidat yok" ifadesini 0 yerine boş bırakma (4); il yazan 3 ilanda ili boş bırakma; "soba" ve "merkezi sistem" ifadelerini okuyamama (3); yazıyla verilen sayılarda yanılma (2).
+- **81 il kısıtının yan etkisi:** Model ilçe adını artık şehir alanına yazamıyor, ama bunun yerine benzer bir il yazabiliyor ("Esenyurt" için "Eskişehir"). C'deki kontrol bu yüzden eklendi: metinde geçmeyen il kullanıcıya gösterilmiyor.
 
 **İlk gözlemler** (15 Aralık, elle yapılan denemeler):
 
 - JSON şeması verilmeden gönderildiğinde model `"sehir_ilce"` gibi şemada olmayan alan adları uyduruyor. Şema verildiğinde alan adları her zaman doğru.
-- Eksik ilanlarda model, sistem istemindeki örnek değerleri kopyalayabiliyor. Yalnız "4 katlı binanın 3. katı, asansör yok. Doğalgaz kombili. Eşyalı değil, boş teslim." gönderildiğinde `sehir: "Kadıköy"`, `oda_sayisi: "3+1"`, `kira_tl: 15000`, `isitma: "yerden"` döndü. Bu değerlerin hiçbiri metinde yok; dördü de istemdeki örneklerden geliyor. İstemdeki örnekler İR-2'de gözden geçirilecek (R2).
+- Eksik ilanlarda model, sistem istemindeki örnek değerleri kopyalayabiliyor. Yalnız "4 katlı binanın 3. katı, asansör yok. Doğalgaz kombili. Eşyalı değil, boş teslim." gönderildiğinde `sehir: "Kadıköy"`, `oda_sayisi: "3+1"`, `kira_tl: 15000`, `isitma: "yerden"` döndü. Bu değerlerin hiçbiri metinde yok; dördü de o günkü istemdeki örneklerden geliyor. İstem 29 Aralık'ta yeniden yazıldı (R2).
 - Arayüzdeki 2. örnek ilanda "Merkezi sistem ısınma" için `isitma: "kombi"` döndü; doğrusu `"merkezi"`.
 
 ## Kaynak ölçümü
@@ -135,15 +142,16 @@ Son ölçüm 15 Aralık 2026'da `make olcum` ile alındı: [rapor/olcum.md](rapo
 | Soğuk ilk istek | 32,4 sn (model yükleme 4,3 sn) |
 | Bellek (`docker stats`) | ollama 4,5 GiB · api 59 MiB · web 14 MiB |
 
-Bellek değeri, model bellekteyken ölçüldü ve dosya önbelleğini de içeriyor. "8 GB RAM'li, GPU'suz bilgisayarda çalışır" şartı İR-2'de ollama servisine bellek sınırı konarak ayrıca denenecek.
+Bellek değeri, model bellekteyken ölçüldü ve dosya önbelleğini de içeriyor. "8 GB RAM'li, GPU'suz bilgisayarda çalışır" şartı ollama servisine 3 GB bellek sınırı konarak denendi: [rapor/bellek_8gb.md](rapor/bellek_8gb.md). Bu ölçümler A ile yapıldı; yeni istem daha uzun olduğu için hız final sürümünde yeniden ölçülecek.
 
 ## Güvenlik ve gizlilik
 
 - Dışarıya yalnız arayüz portu (8080) açık; Ollama'nın 11434 portu yayımlanmaz (G4).
 - API'de 2000 karakter girdi sınırı, nginx'te 32 KB istek gövdesi sınırı var.
-- İlan metni yalnız veri olarak ele alınır: sistem istemi, metnin içindeki talimatların uygulanmamasını söyler. Modelin ürettiği hiçbir şey çalıştırılmaz; çıktı yalnız şemadaki alanlardan oluşabilir.
+- İlan metni yalnız veri olarak ele alınır: sistem istemi, metnin içindeki talimatların uygulanmamasını söyler. Modelin ürettiği hiçbir şey çalıştırılmaz; çıktı yalnız şemadaki alanlardan oluşabilir ve şehir 81 ilden biri olmak zorundadır.
 - Kullanıcı metni saklanmaz, günlüğe yazılmaz. Veride kişisel veri yok ([veri/KAYNAK.md](veri/KAYNAK.md)).
-- Güvenlik vakaları (G10), model kartı ve KVKK listesi İR-2'de eklenecek.
+- Güvenlik vakaları (G10): 12 vaka, [degerlendirme/guvenlik_vakalari.jsonl](degerlendirme/guvenlik_vakalari.jsonl); sonuçlar: [rapor/guvenlik.md](rapor/guvenlik.md).
+- Web sunucusunun günlüğüne IP adresi yazılmaz. KVKK kontrol listesi: [rapor/kvkk.md](rapor/kvkk.md), model kartı: [rapor/model_karti.md](rapor/model_karti.md).
 
 ## Sabitlenmiş sürümler
 

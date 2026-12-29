@@ -7,7 +7,7 @@
 
 Yapılandırmalar:
   temel  Kural ve regex tabanlı çıkarıcı (degerlendirme/regex_temel.py); LLM yok.
-  A, B…  Çalışan sistemin API'si (POST /cikar). A, İR-2 dönemindeki sistemdir. İstemi ya da modeli
+  A, B…  Çalışan sistemin API'si (POST /cikar). Son sistem C'dir; A ve B önceki hâlleridir. Sistemi
          değiştiren kişi, eski sonuç silinmesin diye yeni bir ad kullanır ve ACIKLAMALAR'a ekler.
 
 Her yapılandırmanın ham tahminleri degerlendirme/sonuclar/<ad>.json dosyasına yazılır.
@@ -44,7 +44,9 @@ TSI = timezone(timedelta(hours=3))  # Türkiye saati (konteynerin saat dilimi UT
 
 ACIKLAMALAR = {
     "temel": "Kural ve regex tabanlı çıkarıcı (`degerlendirme/regex_temel.py`); LLM yok",
-    "A": "Çalışan sistem: sıfır örnekli sistem istemi + JSON şeması + geçersiz cevapta 1 yeniden deneme",
+    "A": "İlk sistem (Aralık ortası): sıfır örnekli sistem istemi + JSON şeması + geçersiz cevapta 1 yeniden deneme",
+    "B": "A + yeni sistem istemi (adım adım kurallar, 6 örnek, son kontrol listesi) + şemada `sehir` 81 ille sınırlı",
+    "C": "B + sunucu kontrolü: modelin yazdığı il metinde geçmiyorsa `sehir` boş bırakılır (son sistem)",
 }
 GRUPLAR = {
     "duzgun": "Düzgün yazılmış ilan",
@@ -269,6 +271,8 @@ def rapor_olustur(ornekler: list[dict], yapilandirmalar: dict[str, dict]) -> str
     ]
     satirlar += _tablo(["Metrik", *adlar], ana)
     for ad in adlar:
+        if yapilandirmalar[ad]["bilgi"].get("not"):
+            satirlar += ["", f"> **Not ({ad}):** {yapilandirmalar[ad]['bilgi']['not']}"]
         if m[ad]["eksik"]:
             satirlar += ["", f"> **Uyarı ({ad}):** {len(m[ad]['eksik'])} örneğin tahmini yok ya da örnek sonradan "
                              f"değişti ({', '.join(m[ad]['eksik'])}); tablo bu örnekler olmadan hesaplandı. "

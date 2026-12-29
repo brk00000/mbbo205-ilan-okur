@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from app import llm, main
+from app.iller import ILLER, il_metinde_yaziyor
 from app.sema import ALANLAR, Ilan, ollama_semasi
 
 ORNEK_ILAN = {
@@ -63,7 +64,7 @@ def test_saglik_ollama_kapaliyken_de_cevap_verir(istemci, monkeypatch):
 
 def test_gecerli_yanit_tablo_alanlariyla_doner(istemci, sahte_model):
     sahte_model(ORNEK_ILAN)
-    yanit = istemci.post("/cikar", json={"metin": "Kadıköy'de 3+1 daire, kira 32 bin."})
+    yanit = istemci.post("/cikar", json={"metin": "İstanbul Kadıköy'de 3+1 daire, kira 32 bin."})
     assert yanit.status_code == 200
     veri = yanit.json()
     assert veri["ilan"] == ORNEK_ILAN
@@ -122,6 +123,8 @@ def test_model_servisi_kapaliyken_anlasilir_hata_verir(istemci, monkeypatch):
     {"oda_sayisi": "üç artı bir"},  # "3+1" biçiminde değil
     {"kira_tl": -500},             # negatif kira
     {"fiyat": 1000},               # şemada olmayan alan
+    {"sehir": "Bodrum"},           # ilçe adı; 81 ilden biri değil
+    {"sehir": "HACKLENDİ"},        # ilana gizlenen talimatın yazdırmak istediği değer
 ])
 def test_sema_disi_degerler_reddedilir(hatali):
     with pytest.raises(ValidationError):
@@ -133,3 +136,32 @@ def test_ollamaya_verilen_sema_butun_alanlari_zorunlu_kilar():
     assert sema["required"] == list(ALANLAR)
     assert sema["additionalProperties"] is False
     assert "pattern" not in json.dumps(sema)
+
+
+def test_ollamaya_verilen_sema_sehri_81_ille_sinirlar():
+    sehir = ollama_semasi()["properties"]["sehir"]
+    izin_verilen = [d for secenek in sehir["anyOf"] for d in secenek.get("enum", [])]
+    assert sorted(izin_verilen) == sorted(ILLER) and len(ILLER) == 81
+
+
+def test_metin_alanlarinin_basindaki_ve_sonundaki_bosluk_silinir():
+    assert Ilan.model_validate({**ORNEK_ILAN, "ilce": " Kadıköy "}).ilce == "Kadıköy"
+
+
+@pytest.mark.parametrize(("il", "metin", "beklenen"), [
+    ("Sivas", "sivasta kiralik 3+1 daire", True),
+    ("İstanbul", "Kartal / İSTANBUL, 1+0", True),
+    ("Muğla", "Muğla Bodrum'da kiralık", True),
+    ("Gaziantep", "Antep'te kiralık 2+1", True),
+    ("Eskişehir", "Esenyurt'ta 1+1 daire", False),   # model ilçeyi benzer bir ile çevirmiş
+    ("Kars", "Karşıyaka'da 2+1 daire", False),       # yalnız kelimenin başı benziyor
+    ("İstanbul", "Üsküdar'da 1+1 ev", False),        # doğru tahmin ama metinde yazmıyor
+])
+def test_il_metinde_yaziyor(il, metin, beklenen):
+    assert il_metinde_yaziyor(il, metin) is beklenen
+
+
+def test_metinde_yazmayan_il_bos_birakilir(istemci, sahte_model):
+    sahte_model({**ORNEK_ILAN, "sehir": "Eskişehir", "ilce": "Esenyurt"})
+    ilan = istemci.post("/cikar", json={"metin": "Esenyurt'ta kiralık 3+1 daire."}).json()["ilan"]
+    assert (ilan["sehir"], ilan["ilce"]) == (None, "Esenyurt")

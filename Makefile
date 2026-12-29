@@ -15,7 +15,7 @@ ARACLAR = $(COMPOSE) --profile araclar run --rm
 YAPILANDIRMA ?= temel,A
 
 .DEFAULT_GOAL := yardim
-.PHONY: yardim kur model demo test degerlendir olcum durdur loglar
+.PHONY: yardim kur model demo test degerlendir guvenlik olcum durdur loglar
 
 yardim: ## Komutların listesi
 	@grep -E '^[a-z]+:.*## ' Makefile | sed 's/:.*## /\t/'
@@ -41,6 +41,10 @@ test: ## pytest testleri; model taklit edilir, Ollama gerekmez
 degerlendir: ## Test kümesini regex temel ve çalışan sistemle çalıştırır -> rapor/metrikler.md (~10 dk)
 	$(COMPOSE) up -d --wait
 	$(ARACLAR) -e YAPILANDIRMA=$(YAPILANDIRMA) araclar python -m degerlendirme.degerlendir
+
+guvenlik: ## 12 güvenlik vakasını çalışan sistemde dener -> rapor/guvenlik.md (~3 dk)
+	$(COMPOSE) up -d --wait
+	$(ARACLAR) araclar python -m degerlendirme.guvenlik
 
 olcum: ## En az 20 istekle gecikme ve token/s ölçer, bellek kullanımını ekler -> rapor/olcum.md
 	$(COMPOSE) up -d --wait

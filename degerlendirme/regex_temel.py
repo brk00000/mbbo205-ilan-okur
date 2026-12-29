@@ -15,28 +15,8 @@ yazılmış ilçe adını düzeltemez ("kadikoy" -> "Kadikoy"), kalıpların dı
 import re
 import unicodedata
 
+from app.iller import ILLER, katla
 from app.sema import ALANLAR
-
-ILLER = (
-    "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya",
-    "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl",
-    "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır",
-    "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun",
-    "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş",
-    "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kilis", "Kırıkkale", "Kırklareli",
-    "Kırşehir", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla",
-    "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop",
-    "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van",
-    "Yalova", "Yozgat", "Zonguldak",
-)
-
-_TR_ASCII = str.maketrans("çğıöşüâîûÇĞİIÖŞÜÂÎÛ", "cgiosuaiuCGIIOSUAIU")
-
-
-def katla(metin: str) -> str:
-    """Karşılaştırma için Türkçe karakterleri ASCII'ye çevirir, küçük harfe indirir ("Şişli" -> "sisli")."""
-    return metin.translate(_TR_ASCII).lower()
-
 
 _HARF = r"[^\W\d_]"
 _KELIME = re.compile(_HARF + "+")
